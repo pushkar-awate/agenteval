@@ -4,6 +4,8 @@
 
 **Try it live: https://agenteval-pushkar.streamlit.app**
 
+![agenteval dashboard: a healthy run passes the regression gate; a degraded agent is blocked](assets/demo.gif)
+
 An eval + observability harness for LLM agents. It answers the question every
 team shipping agents keeps asking: **"did that prompt or model change make my
 agent better, or did I just quietly break it?"**
@@ -130,6 +132,29 @@ notebooks/     a LoRA-trained, CPU-served faithfulness judge (free Colab GPU)
 tests/         runnable with plain python (no pytest)
 SPEC.md        full spec and build checklist
 ```
+
+## Limitations
+
+Honest boundaries, by design:
+
+- **The demo agent is a toy.** The system-under-test is a keyword intent
+  classifier so the scaffold runs key-free and reproducibly. The value is the
+  harness (judges, gate, dashboard, CI), not that agent - swap in a real one.
+- **The committed baseline is deterministic-only.** Because task success is the
+  AND of every judge on a case, turning on the LLM judges lowers it versus a
+  baseline measured without them. Re-baseline with the same judge set you gate
+  against; comparing different judge sets on task success is apples-to-oranges.
+- **An LLM judge is only as good as its model and rubric.** A failed or
+  unparseable call abstains (neutral), so infra noise never fakes a regression,
+  but a systematically biased judge would still mislead - treat LLM-judge scores
+  as a signal, not ground truth.
+- **Cost is an estimate** (~4 chars/token), not billed usage.
+- **The eval set is a 12-case smoke test**, not a statistically meaningful
+  benchmark - it shows the pipeline behaves, not how good any agent is.
+- **The LoRA judge notebook trains on a tiny hand-written set** - a proof of
+  concept. Grow it from real agenteval traces to make it useful.
+- **The infra module is HCL-validated**; running `terraform apply` against
+  LocalStack or AWS is left to you.
 
 The regression gate (M1), LLM-as-judge + format/guardrail metrics + caching
 (M2), Streamlit dashboard (M3), CI eval gate (M4), and the self-hosted LoRA

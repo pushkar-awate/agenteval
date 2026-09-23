@@ -112,6 +112,13 @@ else:
         st.error("FAIL - gated regression in %s. This change would be blocked."
                  % ", ".join(c.metric for c in result.regressions))
 
+    new_judges = [c.metric for c in result.checks if c.baseline is None]
+    if new_judges:
+        st.caption("Note: %s not in the baseline, so they're informational here. "
+                   "Task success now includes them, so it isn't directly comparable "
+                   "to a baseline measured without them - re-baseline with the same "
+                   "judge set to gate like-for-like." % ", ".join(new_judges))
+
     # eval-drift: baseline vs candidate on each gated metric
     rows = {"metric": [], "baseline": [], "candidate": []}
     for c in result.checks:

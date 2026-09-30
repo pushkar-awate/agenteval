@@ -239,6 +239,19 @@ def test_llm_judge_score_scale():
     print("PASS: LLM score scale (0-1 and 0-100) + unparseable abstains")
 
 
+def test_gate_incomparable_task_success_when_judges_differ():
+    # candidate added LLM judges the baseline never ran; task success is not
+    # comparable, so the gate must lean on the shared guardrails instead.
+    base = {"task_success": 100, "per_judge_pass_rate": {"fit_format": 100, "grounded_strengths": 100}}
+    healthy = {"task_success": 67, "per_judge_pass_rate": {"fit_format": 100, "grounded_strengths": 100, "faithfulness": 67}}
+    res = regression_gate(healthy, base)
+    assert res.passed, "shared guardrails hold -> pass, despite a lower task_success"
+    degraded = {"task_success": 40, "per_judge_pass_rate": {"fit_format": 100, "grounded_strengths": 50, "faithfulness": 40}}
+    res2 = regression_gate(degraded, base)
+    assert not res2.passed and "judge:grounded_strengths" in [c.metric for c in res2.regressions]
+    print("PASS: gate uses shared guardrails when judge sets differ (task_success informational)")
+
+
 if __name__ == "__main__":
     test_judges()
     test_runner_and_scorecard()
@@ -248,6 +261,7 @@ if __name__ == "__main__":
     test_gate_passes_when_not_worse()
     test_gate_blocks_regression()
     test_gate_tolerance()
+    test_gate_incomparable_task_success_when_judges_differ()
     test_llm_judge_with_stub_and_cache()
     test_llm_judge_abstains_on_mock_brain()
     test_format_and_guardrail_judges()

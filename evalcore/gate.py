@@ -67,11 +67,18 @@ def regression_gate(candidate, baseline, tolerance=0.0, gated=None):
     def is_gated(metric, default):
         return default if gated is None else (metric in gated)
 
+    bj, cj = _judges(baseline), _judges(candidate)
+    # task success is the AND of every judge, so it is only comparable when the
+    # candidate ran the SAME judges as the baseline. With a different set (e.g.
+    # LLM judges added), it is not like-for-like, so it becomes informational and
+    # the gate leans on the per-judge guardrails that ARE shared.
+    same_judges = set(bj) == set(cj)
+    ts_note = "" if same_judges else "judge set differs from baseline; not comparable"
     checks = [Check("task_success", baseline.get("task_success"),
                     candidate.get("task_success", 0),
-                    is_gated("task_success", True), tolerance)]
+                    is_gated("task_success", True) and same_judges, tolerance,
+                    note=ts_note)]
 
-    bj, cj = _judges(baseline), _judges(candidate)
     for name in bj:                                   # judges present at baseline
         metric = "judge:%s" % name
         note = "judge absent in candidate run" if name not in cj else ""

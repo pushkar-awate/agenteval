@@ -14,10 +14,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Run test suite
-        run: python tests/test_eval.py
-      - name: Regression gate (fails on eval drift vs the committed baseline)
-        # Runs the agent and compares its scorecard to baseline.json; a gated
-        # metric dropping past the tolerance exits non-zero and fails CI, so a
-        # change that makes the agent worse can't merge.
+      - name: Run test suites
+        run: |
+          python tests/test_eval.py
+          python tests/test_jobfit.py
+      - name: Regression gate - demo suite
         run: python -m evalcore.run --gate
+      - name: Regression gate - jobfit agent (real SUT, deterministic)
+        # Evaluates the real jobfit fit-scorer on the bundled real-shaped roles
+        # and gates it against baseline_jobfit.json. No key needed: the agent
+        # uses its deterministic path and the format + grounded-strengths judges
+        # run key-free, so a change that regresses the agent fails CI.
+        run: python -m evalcore.run --suite jobfit --gate

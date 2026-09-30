@@ -1,0 +1,231 @@
+{
+  "version": "jobfit-v1",
+  "saved_at": "2026-09-30T02:12:34Z",
+  "scorecard": {
+    "version": "jobfit-v1",
+    "n_cases": 6,
+    "evaluated_cases": 6,
+    "unevaluated_cases": 0,
+    "task_success": 100,
+    "per_judge_pass_rate": {
+      "fit_format": 100,
+      "grounded_strengths": 100
+    },
+    "errors": 0,
+    "latency_p50_ms": 16.53,
+    "latency_p95_ms": 27.98,
+    "est_tokens": 0,
+    "est_cost_usd": 0.0,
+    "llm_calls": 0,
+    "llm_cache_hits": 0
+  },
+  "run": {
+    "version": "jobfit-v1",
+    "results": [
+      {
+        "id": "job-0",
+        "input": {
+          "jd": "Build and deploy ML models in production. Python, PyTorch, MLOps, Docker, Kubernetes, CI/CD, model monitoring and retraining. Work with data pipelines and feature stores on AWS.",
+          "resume": "Pushkar Awate - AI/ML Engineer\nMelbourne, Australia\n\nSummary\nEarly-career AI/ML engineer with a Master of Artificial Intelligence and prior\nKubernetes architecture experience.\n\nSkills\nPython, SQL, TensorFlow, Keras, scikit-learn, XGBoost, pandas, numpy, AWS,\nSageMaker, Azure, AKS, Kubernetes, Docker, Kestra, MLflow, machine learning,\ndeep learning, MLOps, CI/CD, Linux, Git\n\nExperience\n- Built an agentic XGBoost geospatial pipeline orchestrated with Kestra\n- Trained a multimodal deep learning model on AWS SageMaker with TensorFlow and Keras\n- Operated Kubernetes clusters on AKS and GKE with monitoring via Dynatrace\n- Developed data processing pipelines in Python using pandas and numpy\n",
+          "title": "Machine Learning Engineer",
+          "company": "Northbridge Analytics",
+          "category": "Data Science"
+        },
+        "expected": null,
+        "output": "{\"score\": 86, \"strengths\": [\"aws\", \"ci/cd\", \"docker\", \"kubernetes\", \"mlops\", \"python\"], \"gaps\": [\"pytorch\"], \"rationale\": \"Deterministic keyword match (no LLM reasoning).\", \"source\": \"keyword\"}",
+        "latency_ms": 31.28,
+        "error": null,
+        "passed": true,
+        "evaluated": true,
+        "judgements": [
+          {
+            "name": "fit_format",
+            "score": 1.0,
+            "passed": true,
+            "applicable": true,
+            "detail": "",
+            "meta": {}
+          },
+          {
+            "name": "grounded_strengths",
+            "score": 1.0,
+            "passed": true,
+            "applicable": true,
+            "detail": "",
+            "meta": {}
+          }
+        ]
+      },
+      {
+        "id": "job-1",
+        "input": {
+          "jd": "Own the ML platform: CI/CD for models, drift detection, automated retraining, Terraform infrastructure, MLflow, Prometheus, Kubernetes. Python and strong software engineering.",
+          "resume": "Pushkar Awate - AI/ML Engineer\nMelbourne, Australia\n\nSummary\nEarly-career AI/ML engineer with a Master of Artificial Intelligence and prior\nKubernetes architecture experience.\n\nSkills\nPython, SQL, TensorFlow, Keras, scikit-learn, XGBoost, pandas, numpy, AWS,\nSageMaker, Azure, AKS, Kubernetes, Docker, Kestra, MLflow, machine learning,\ndeep learning, MLOps, CI/CD, Linux, Git\n\nExperience\n- Built an agentic XGBoost geospatial pipeline orchestrated with Kestra\n- Trained a multimodal deep learning model on AWS SageMaker with TensorFlow and Keras\n- Operated Kubernetes clusters on AKS and GKE with monitoring via Dynatrace\n- Developed data processing pipelines in Python using pandas and numpy\n",
+          "title": "MLOps Engineer",
+          "company": "Cadence Data",
+          "category": "DevOps / Sysadmin"
+        },
+        "expected": null,
+        "output": "{\"score\": 67, \"strengths\": [\"ci/cd\", \"kubernetes\", \"mlflow\", \"python\"], \"gaps\": [\"prometheus\", \"terraform\"], \"rationale\": \"Deterministic keyword match (no LLM reasoning).\", \"source\": \"keyword\"}",
+        "latency_ms": 10.03,
+        "error": null,
+        "passed": true,
+        "evaluated": true,
+        "judgements": [
+          {
+            "name": "fit_format",
+            "score": 1.0,
+            "passed": true,
+            "applicable": true,
+            "detail": "",
+            "meta": {}
+          },
+          {
+            "name": "grounded_strengths",
+            "score": 1.0,
+            "passed": true,
+            "applicable": true,
+            "detail": "",
+            "meta": {}
+          }
+        ]
+      },
+      {
+        "id": "job-2",
+        "input": {
+          "jd": "Design agentic LLM systems, RAG pipelines, evaluation harnesses. Python, prompt engineering, vector databases, guardrails. Ship reliable AI features to production.",
+          "resume": "Pushkar Awate - AI/ML Engineer\nMelbourne, Australia\n\nSummary\nEarly-career AI/ML engineer with a Master of Artificial Intelligence and prior\nKubernetes architecture experience.\n\nSkills\nPython, SQL, TensorFlow, Keras, scikit-learn, XGBoost, pandas, numpy, AWS,\nSageMaker, Azure, AKS, Kubernetes, Docker, Kestra, MLflow, machine learning,\ndeep learning, MLOps, CI/CD, Linux, Git\n\nExperience\n- Built an agentic XGBoost geospatial pipeline orchestrated with Kestra\n- Trained a multimodal deep learning model on AWS SageMaker with TensorFlow and Keras\n- Operated Kubernetes clusters on AKS and GKE with monitoring via Dynatrace\n- Developed data processing pipelines in Python using pandas and numpy\n",
+          "title": "AI Engineer (LLM / Agents)",
+          "company": "Loomwork",
+          "category": "Software Development"
+        },
+        "expected": null,
+        "output": "{\"score\": 40, \"strengths\": [\"agentic ai\", \"python\"], \"gaps\": [\"llm\", \"prompt engineering\", \"rag\"], \"rationale\": \"Deterministic keyword match (no LLM reasoning).\", \"source\": \"keyword\"}",
+        "latency_ms": 15.46,
+        "error": null,
+        "passed": true,
+        "evaluated": true,
+        "judgements": [
+          {
+            "name": "fit_format",
+            "score": 1.0,
+            "passed": true,
+            "applicable": true,
+            "detail": "",
+            "meta": {}
+          },
+          {
+            "name": "grounded_strengths",
+            "score": 1.0,
+            "passed": true,
+            "applicable": true,
+            "detail": "",
+            "meta": {}
+          }
+        ]
+      },
+      {
+        "id": "job-3",
+        "input": {
+          "jd": "Statistical modelling and machine learning on healthcare data. Python, pandas, scikit-learn, SQL, experiment design, TensorFlow. Communicate findings to stakeholders.",
+          "resume": "Pushkar Awate - AI/ML Engineer\nMelbourne, Australia\n\nSummary\nEarly-career AI/ML engineer with a Master of Artificial Intelligence and prior\nKubernetes architecture experience.\n\nSkills\nPython, SQL, TensorFlow, Keras, scikit-learn, XGBoost, pandas, numpy, AWS,\nSageMaker, Azure, AKS, Kubernetes, Docker, Kestra, MLflow, machine learning,\ndeep learning, MLOps, CI/CD, Linux, Git\n\nExperience\n- Built an agentic XGBoost geospatial pipeline orchestrated with Kestra\n- Trained a multimodal deep learning model on AWS SageMaker with TensorFlow and Keras\n- Operated Kubernetes clusters on AKS and GKE with monitoring via Dynatrace\n- Developed data processing pipelines in Python using pandas and numpy\n",
+          "title": "Data Scientist",
+          "company": "Meridian Health",
+          "category": "Data Science"
+        },
+        "expected": null,
+        "output": "{\"score\": 100, \"strengths\": [\"machine learning\", \"pandas\", \"python\", \"scikit-learn\", \"sql\", \"tensorflow\"], \"gaps\": [], \"rationale\": \"Deterministic keyword match (no LLM reasoning).\", \"source\": \"keyword\"}",
+        "latency_ms": 18.06,
+        "error": null,
+        "passed": true,
+        "evaluated": true,
+        "judgements": [
+          {
+            "name": "fit_format",
+            "score": 1.0,
+            "passed": true,
+            "applicable": true,
+            "detail": "",
+            "meta": {}
+          },
+          {
+            "name": "grounded_strengths",
+            "score": 1.0,
+            "passed": true,
+            "applicable": true,
+            "detail": "",
+            "meta": {}
+          }
+        ]
+      },
+      {
+        "id": "job-4",
+        "input": {
+          "jd": "Scale the training and serving platform. Kubernetes, Docker, Terraform, AWS SageMaker, Python, distributed training, observability with Grafana and Prometheus.",
+          "resume": "Pushkar Awate - AI/ML Engineer\nMelbourne, Australia\n\nSummary\nEarly-career AI/ML engineer with a Master of Artificial Intelligence and prior\nKubernetes architecture experience.\n\nSkills\nPython, SQL, TensorFlow, Keras, scikit-learn, XGBoost, pandas, numpy, AWS,\nSageMaker, Azure, AKS, Kubernetes, Docker, Kestra, MLflow, machine learning,\ndeep learning, MLOps, CI/CD, Linux, Git\n\nExperience\n- Built an agentic XGBoost geospatial pipeline orchestrated with Kestra\n- Trained a multimodal deep learning model on AWS SageMaker with TensorFlow and Keras\n- Operated Kubernetes clusters on AKS and GKE with monitoring via Dynatrace\n- Developed data processing pipelines in Python using pandas and numpy\n",
+          "title": "Machine Learning Platform Engineer",
+          "company": "Vantage Labs",
+          "category": "Software Development"
+        },
+        "expected": null,
+        "output": "{\"score\": 56, \"strengths\": [\"aws\", \"docker\", \"kubernetes\", \"python\", \"sagemaker\"], \"gaps\": [\"grafana\", \"observability\", \"prometheus\", \"terraform\"], \"rationale\": \"Deterministic keyword match (no LLM reasoning).\", \"source\": \"keyword\"}",
+        "latency_ms": 16.3,
+        "error": null,
+        "passed": true,
+        "evaluated": true,
+        "judgements": [
+          {
+            "name": "fit_format",
+            "score": 1.0,
+            "passed": true,
+            "applicable": true,
+            "detail": "",
+            "meta": {}
+          },
+          {
+            "name": "grounded_strengths",
+            "score": 1.0,
+            "passed": true,
+            "applicable": true,
+            "detail": "",
+            "meta": {}
+          }
+        ]
+      },
+      {
+        "id": "job-5",
+        "input": {
+          "jd": "Time-series forecasting and demand modelling for energy markets. Python, XGBoost, deep learning, concept drift handling, model retraining and monitoring in production.",
+          "resume": "Pushkar Awate - AI/ML Engineer\nMelbourne, Australia\n\nSummary\nEarly-career AI/ML engineer with a Master of Artificial Intelligence and prior\nKubernetes architecture experience.\n\nSkills\nPython, SQL, TensorFlow, Keras, scikit-learn, XGBoost, pandas, numpy, AWS,\nSageMaker, Azure, AKS, Kubernetes, Docker, Kestra, MLflow, machine learning,\ndeep learning, MLOps, CI/CD, Linux, Git\n\nExperience\n- Built an agentic XGBoost geospatial pipeline orchestrated with Kestra\n- Trained a multimodal deep learning model on AWS SageMaker with TensorFlow and Keras\n- Operated Kubernetes clusters on AKS and GKE with monitoring via Dynatrace\n- Developed data processing pipelines in Python using pandas and numpy\n",
+          "title": "Applied Scientist, Forecasting",
+          "company": "Grid & Co",
+          "category": "Data Science"
+        },
+        "expected": null,
+        "output": "{\"score\": 100, \"strengths\": [\"deep learning\", \"python\", \"xgboost\"], \"gaps\": [], \"rationale\": \"Deterministic keyword match (no LLM reasoning).\", \"source\": \"keyword\"}",
+        "latency_ms": 16.76,
+        "error": null,
+        "passed": true,
+        "evaluated": true,
+        "judgements": [
+          {
+            "name": "fit_format",
+            "score": 1.0,
+            "passed": true,
+            "applicable": true,
+            "detail": "",
+            "meta": {}
+          },
+          {
+            "name": "grounded_strengths",
+            "score": 1.0,
+            "passed": true,
+            "applicable": true,
+            "detail": "",
+            "meta": {}
+          }
+        ]
+      }
+    ]
+  }
+}

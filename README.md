@@ -11,7 +11,10 @@ team shipping agents keeps asking: **"did that prompt or model change make my
 agent better, or did I just quietly break it?"**
 
 You point it at a system-under-test and a set of eval cases, and it runs the
-agent, scores each case with pluggable judges, and produces a scorecard. Store a
+agent, scores each case with pluggable judges, and produces a scorecard. Out of
+the box it evaluates a **real agent** - the fit-scorer from
+[jobfit-agent](https://github.com/pushkar-awate/jobfit-agent) - on **live job
+postings**, not just a toy. Store a
 run as a baseline and later runs are compared against it: if a change makes the
 agent worse on a gated metric, the **regression gate** fails - so a worse agent
 never ships. Think of it as *self-healing MLOps, but for LLM agents*: the same
@@ -88,6 +91,29 @@ count). `--tolerance` sets how many points a gated metric may slip before it
 fails. The baseline is one committed `baseline.json` (scorecard plus full
 traces), so CI can gate a pull request with just that file - no database.
 
+## Evaluating a real agent (jobfit-agent, on live jobs)
+
+The demo classifier is the scaffold; the point is evaluating a *real* agent. The
+**jobfit** suite points agenteval at the actual fit-scoring agent from
+[jobfit-agent](https://github.com/pushkar-awate/jobfit-agent) - vendored under
+`app/jobfit/`, the same way `agentcore` is shared across the projects - and runs
+it on **live job postings pulled from Remotive**, scored against a resume.
+
+```
+python -m evalcore.run --suite jobfit            # bundled real-shaped roles
+python -m evalcore.run --suite jobfit --live     # live Remotive postings
+python -m evalcore.run --suite jobfit --llm      # the real LLM agent + LLM judges
+```
+
+The judges test real agent quality: a key-free **format** check and a
+**grounded-strengths** guardrail - every strength the agent claims must exist in
+the resume (jobfit's "no invented experience" rule, enforced) - plus faithfulness
+and relevance from the LLM judges when a key is set. A prompt change that makes
+the agent flatter the candidate (claiming skills the resume lacks) drops
+grounded-strengths and the gate blocks it. That is the whole thesis, on a real
+agent: catch the regression before it ships. CI gates this suite too, key-free,
+against `baseline_jobfit.json`.
+
 ## Dashboard
 
 A Streamlit dashboard ([live](https://agenteval-pushkar.streamlit.app)) is the
@@ -124,9 +150,10 @@ Two extras that round out the story:
 agentcore/     reusable runtime shared with jobfit-agent and selfheal-mlops
 evalcore/      the eval engine: dataset, judges, runner, metrics,
                registry (versioned runs + baseline) and gate (regression guard)
-app/           the system-under-test being evaluated + its labelled cases
+app/           the systems-under-test + eval suites (app/suites.py)
+app/jobfit/    the REAL jobfit fit-scoring agent (vendored) + live-job cases + judges
 streamlit_app.py  the dashboard (run eval, drift chart, verdict, traces)
-baseline.json  the committed baseline the regression gate scores runs against
+baseline.json / baseline_jobfit.json  committed baselines the gate scores against
 infra/         Terraform module (S3 + DynamoDB) for hosted run storage, LocalStack-ready
 notebooks/     a LoRA-trained, CPU-served faithfulness judge (free Colab GPU)
 tests/         runnable with plain python (no pytest)
@@ -137,9 +164,9 @@ SPEC.md        full spec and build checklist
 
 Honest boundaries, by design:
 
-- **The demo agent is a toy.** The system-under-test is a keyword intent
-  classifier so the scaffold runs key-free and reproducibly. The value is the
-  harness (judges, gate, dashboard, CI), not that agent - swap in a real one.
+- **Two systems-under-test.** The `jobfit` suite evaluates a real agent on live
+  postings; the `demo` suite is a key-free toy classifier for the reproducible
+  scaffold. The harness is the same for both.
 - **The committed baseline is deterministic-only.** Because task success is the
   AND of every judge on a case, turning on the LLM judges lowers it versus a
   baseline measured without them. Re-baseline with the same judge set you gate

@@ -45,6 +45,9 @@ format adherence | guardrail pass rate | latency p50/p95 | est. cost | stability
 - [x] M4 - GitHub Actions eval + regression gate + badge.
 - [x] M5 - PyTorch LoRA judge (Colab) + Terraform/LocalStack infra module.
 - [x] M6 - README with the "eval drift for agents" framing, demo GIF, limits.
+- [x] M7 - real system-under-test: the jobfit-agent fit-scorer, evaluated on
+  LIVE job postings, with format + grounded-strengths guardrail judges; gated
+  in CI (baseline_jobfit.json) and shown live in the dashboard.
 
 ## Free-to-build notes / traps
 - MockJudge default -> zero keys, reproducible tests.

@@ -94,7 +94,7 @@ def test_gate_passes_when_not_worse():
 
 
 def test_gate_blocks_regression():
-    from evalcore.run import _degraded
+    from app.suites import _demo_degraded as _degraded
     cases = _cases()
     base = scorecard(run_eval(classify, cases, [ExactMatch()], version="base"))
     bad = scorecard(run_eval(_degraded, cases, [ExactMatch()], version="bad"))

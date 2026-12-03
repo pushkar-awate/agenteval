@@ -157,7 +157,24 @@ else:
     if rows["metric"]:
         try:
             import pandas as pd
-            st.bar_chart(pd.DataFrame(rows).set_index("metric"))
+            import altair as alt
+            long = pd.DataFrame(rows).melt("metric", var_name="run",
+                                           value_name="pass rate")
+            chart = (
+                alt.Chart(long)
+                .mark_bar()
+                .encode(
+                    x=alt.X("metric:N", title=None, axis=alt.Axis(labelAngle=0)),
+                    xOffset=alt.XOffset("run:N"),            # baseline / candidate side by side
+                    y=alt.Y("pass rate:Q", scale=alt.Scale(domain=[0, 100])),
+                    color=alt.Color("run:N", title=None,
+                                    scale=alt.Scale(domain=["baseline", "candidate"],
+                                                    range=["#1f77b4", "#7fbfff"])),
+                    tooltip=["metric", "run", "pass rate"],
+                )
+                .properties(height=320)
+            )
+            st.altair_chart(chart, use_container_width=True)
         except Exception:
             st.table(rows)
 
